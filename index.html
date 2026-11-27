@@ -383,7 +383,7 @@
         </div>
 
         <div class="rules" style="margin-top:15px;">
-            <li>📝 <strong id="totalInfo">100 soal</strong> (2 sesi × 50 soal)</li>
+            <li>📝 <strong id="totalInfo">104 soal</strong> (2 sesi × 52 soal)</li>
             <li>🈶 <strong>Sesi 1:</strong> Kanji → Sinonim</li>
             <li>🔁 <strong>Sesi 2:</strong> Sinonim → Kanji</li>
             <li>⏱️ <strong>10 detik</strong> per soal</li>
@@ -398,7 +398,7 @@
             <div class="title">📚 Kuis <span>Kaigo</span></div>
             <div class="stats">
                 <div>✅ <span class="num" id="correctCount">0</span></div>
-                <div>📌 <span class="num" id="currentNum">1</span>/<span id="totalNum">100</span></div>
+                <div>📌 <span class="num" id="currentNum">1</span>/<span id="totalNum">104</span></div>
             </div>
         </div>
 
@@ -408,7 +408,7 @@
 
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
         <div class="timer-container"><div class="timer" id="timerDisplay">10</div></div>
-        <div class="question-number" id="qNumber">Soal 1 dari 100</div>
+        <div class="question-number" id="qNumber">Soal 1 dari 104</div>
         <div class="session-info" id="sessionInfo">Pilih sinonim yang tepat</div>
 
         <div class="question-text" id="questionText">
@@ -433,7 +433,7 @@
     <!-- RESULT -->
     <div class="result-screen" id="resultScreen">
         <div class="score-circle">
-            <div class="score-text"><span id="finalScore">0</span><small id="scoreTotal">/100</small></div>
+            <div class="score-text"><span id="finalScore">0</span><small id="scoreTotal">/104</small></div>
         </div>
         <h2 id="resultName">👤 Nama Siswa</h2>
         <h3 id="resultTitle">Luar Biasa! 🌟</h3>
@@ -445,8 +445,8 @@
             <div>📊 Nilai: <strong id="statNilai">0</strong></div>
         </div>
         <div style="display:flex;justify-content:center;gap:15px;margin:10px 0;font-size:13px;color:#555;flex-wrap:wrap;">
-            <span>Sesi 1: <strong id="score1">0</strong>/50</span>
-            <span>Sesi 2: <strong id="score2">0</strong>/50</span>
+            <span>Sesi 1: <strong id="score1">0</strong>/52</span>
+            <span>Sesi 2: <strong id="score2">0</strong>/52</span>
         </div>
 
         <div class="kunci-section">
@@ -514,11 +514,13 @@ const DATA = [
     { kanji: "換気（かんき）", sinonim: "空気を変える（くうきをかえる）" },
     { kanji: "羞恥心（しゅうちしん）", sinonim: "恥ずかしい（はずかしい）" } 
    { kanji: "食器を下げる（しょっきをさげる）", sinonim: "食器を片付ける（しょっきを片付ける）" }
+   { kanji: "出勤（しゅっきん）", sinonim: "仕事に行くこと（しごとにいくこと）" }
+   { kanji: "退勤（たいきん）", sinonim: "仕事から帰ること（しごとからかえること）" }
 ];
 
-const SESI1_COUNT = DATA.length;        // 50
-const SESI2_COUNT = DATA.length;        // 50
-const TOTAL = SESI1_COUNT + SESI2_COUNT; // 100
+const SESI1_COUNT = DATA.length;        // 52
+const SESI2_COUNT = DATA.length;        // 52
+const TOTAL = SESI1_COUNT + SESI2_COUNT; // 104
 const TIME_PER_QUESTION = 10;
 const STORAGE_KEY = 'kuis_kaigo_kanji_sinonim_full_progress';
 const STORAGE_IDENTITAS = 'kuis_kaigo_kanji_sinonim_full_identitas';
@@ -715,7 +717,7 @@ function loadQuestion() {
 
     qNumber.textContent = `Soal ${currentIndex + 1} dari ${TOTAL}`;
     currentNum.textContent = currentIndex + 1;
-    progressFill.style.width = (currentIndex / TOTAL * 100) + '%';
+    progressFill.style.width = (currentIndex / TOTAL * 104) + '%';
 
     isAnswered = false;
     feedback.className = 'feedback';
@@ -872,7 +874,7 @@ function endQuiz() {
     resultName.textContent = `👤 ${userNama} (${userKelas})`;
 
     const salah = TOTAL - score;
-    const nilai = Math.round((score / TOTAL) * 100);
+    const nilai = Math.round((score / TOTAL) * 104);
     statBenar.textContent = score;
     statSalah.textContent = salah;
     statNilai.textContent = nilai;
@@ -880,7 +882,7 @@ function endQuiz() {
     score2.textContent = sesiScores[1];
 
     let title, desc;
-    if (nilai === 100)    { title = '🏆 Sempurna!';      desc = 'Kamu menguasai semua!'; }
+    if (nilai === 104)    { title = '🏆 Sempurna!';      desc = 'Kamu menguasai semua!'; }
     else if (nilai >= 80) { title = '🌟 Sangat Bagus!';  desc = 'Kamu sangat paham!'; }
     else if (nilai >= 60) { title = '👍 Cukup Baik!';    desc = 'Terus belajar, semangat!'; }
     else if (nilai >= 40) { title = '📖 Terus Belajar!'; desc = 'Jangan menyerah, coba lagi!'; }
